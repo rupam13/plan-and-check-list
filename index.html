@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plan and Checklist</title>
+  <meta name="description" content="Sample website for planning tasks and tracking checklist progress." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Sample Website</p>
+      <h1>Plan and Checklist</h1>
+      <p class="subtext">A simple responsive page to organize goals and track progress.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Weekly Plan</h2>
+      <ul class="plan-list">
+        <li><strong>Monday:</strong> Define objectives and priorities</li>
+        <li><strong>Wednesday:</strong> Execute top 2 tasks</li>
+        <li><strong>Friday:</strong> Review outcomes and update roadmap</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Checklist</h2>
+      <div class="check-item"><input id="c1" type="checkbox" /><label for="c1">Create project structure</label></div>
+      <div class="check-item"><input id="c2" type="checkbox" /><label for="c2">Build homepage layout</label></div>
+      <div class="check-item"><input id="c3" type="checkbox" /><label for="c3">Add responsive styling</label></div>
+      <div class="check-item"><input id="c4" type="checkbox" /><label for="c4">Prepare for deployment</label></div>
+      <p id="progress" class="progress">Completed: 0 / 4</p>
+    </section>
+  </main>
+
+  <script>
+    const checks = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+    const progress = document.getElementById("progress");
+
+    function updateProgress() {
+      const done = checks.filter(c => c.checked).length;
+      progress.textContent = `Completed: ${done} / ${checks.length}`;
+    }
+
+    checks.forEach(c => c.addEventListener("change", updateProgress));
+    updateProgress();
+  </script>
+</body>
+</html>
