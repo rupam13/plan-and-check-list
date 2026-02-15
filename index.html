@@ -3,48 +3,52 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Plan and Checklist</title>
-  <meta name="description" content="Sample website for planning tasks and tracking checklist progress." />
+  <title>90-Day ServiceNow Developer Tracker</title>
+  <meta name="description" content="Daily login, 90-day roadmap, checklist, and comments for ServiceNow developer preparation." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <main class="container">
-    <header class="hero">
-      <p class="eyebrow">Sample Website</p>
-      <h1>Plan and Checklist</h1>
-      <p class="subtext">A simple responsive page to organize goals and track progress.</p>
-    </header>
+  <header class="topbar">
+    <h1>90-Day ServiceNow Developer Tracker</h1>
+    <div id="authArea"></div>
+  </header>
 
-    <section class="panel">
-      <h2>Weekly Plan</h2>
-      <ul class="plan-list">
-        <li><strong>Monday:</strong> Define objectives and priorities</li>
-        <li><strong>Wednesday:</strong> Execute top 2 tasks</li>
-        <li><strong>Friday:</strong> Review outcomes and update roadmap</li>
-      </ul>
+  <main class="layout">
+    <section class="card">
+      <h2>Plan Setup</h2>
+      <div class="row">
+        <label for="startDate">Start Date</label>
+        <input id="startDate" type="date" />
+      </div>
+      <div class="row">
+        <label for="workDate">Today's Date</label>
+        <input id="workDate" type="date" />
+      </div>
+      <p id="dayInfo" class="hint">Select dates to load your daily plan.</p>
     </section>
 
-    <section class="panel">
-      <h2>Checklist</h2>
-      <div class="check-item"><input id="c1" type="checkbox" /><label for="c1">Create project structure</label></div>
-      <div class="check-item"><input id="c2" type="checkbox" /><label for="c2">Build homepage layout</label></div>
-      <div class="check-item"><input id="c3" type="checkbox" /><label for="c3">Add responsive styling</label></div>
-      <div class="check-item"><input id="c4" type="checkbox" /><label for="c4">Prepare for deployment</label></div>
-      <p id="progress" class="progress">Completed: 0 / 4</p>
+    <section class="card">
+      <h2>Today's Topic Focus</h2>
+      <p id="todayTopic" class="topic">No day selected.</p>
+      <p id="phaseInfo" class="hint"></p>
+    </section>
+
+    <section class="card wide">
+      <h2>Daily Checklist + Comments</h2>
+      <p class="hint">Login required to check items and save comments.</p>
+      <div id="checklist"></div>
+      <p id="progress" class="progress">Completed: 0 / 0</p>
+      <textarea id="dailyNote" rows="3" placeholder="Daily summary for selected date..."></textarea>
+      <button id="saveDailyNote" class="btn">Save Daily Summary</button>
+      <p id="saveStatus" class="hint"></p>
+    </section>
+
+    <section class="card wide">
+      <h2>90-Day Coverage</h2>
+      <div id="coverage"></div>
     </section>
   </main>
 
-  <script>
-    const checks = Array.from(document.querySelectorAll('input[type="checkbox"]'));
-    const progress = document.getElementById("progress");
-
-    function updateProgress() {
-      const done = checks.filter(c => c.checked).length;
-      progress.textContent = `Completed: ${done} / ${checks.length}`;
-    }
-
-    checks.forEach(c => c.addEventListener("change", updateProgress));
-    updateProgress();
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
